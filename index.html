@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sudoku — Free Classic Sudoku Puzzles</title>
+  <meta name="description" content="Play free classic Sudoku online. Five difficulty levels, pencil-mark notes, hints, undo and a timer — inspired by sudoku.com." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='9' height='9' rx='2' fill='%232f8de4'/%3E%3Crect x='13' y='2' width='9' height='9' rx='2' fill='%23f6b93b'/%3E%3Crect x='2' y='13' width='9' height='9' rx='2' fill='%232fbf71'/%3E%3Crect x='13' y='13' width='9' height='9' rx='2' fill='%239b5de5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="./" aria-label="Sudoku home">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+          <rect x="2"  y="2"  width="9" height="9" rx="2" fill="#2f8de4"/>
+          <rect x="13" y="2"  width="9" height="9" rx="2" fill="#f6b93b"/>
+          <rect x="2"  y="13" width="9" height="9" rx="2" fill="#2fbf71"/>
+          <rect x="13" y="13" width="9" height="9" rx="2" fill="#9b5de5"/>
+        </svg>
+        <span class="logo-text">Sudoku</span>
+      </a>
+      <div class="topbar-actions">
+        <button id="btnHelp" class="icon-btn" title="How to play" aria-label="How to play">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+            <path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/>
+          </svg>
+        </button>
+        <button id="btnSettings" class="icon-btn" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+            <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <div class="diff-bar">
+      <div class="diff-tabs" id="diffTabs" role="tablist" aria-label="Difficulty">
+        <button class="diff-tab" data-diff="easy"   role="tab"><span class="diff-name">Easy</span><span class="diff-stars" aria-hidden="true">★</span></button>
+        <button class="diff-tab" data-diff="medium" role="tab"><span class="diff-name">Medium</span><span class="diff-stars" aria-hidden="true">★★</span></button>
+        <button class="diff-tab" data-diff="hard"   role="tab"><span class="diff-name">Hard</span><span class="diff-stars" aria-hidden="true">★★★</span></button>
+        <button class="diff-tab" data-diff="expert" role="tab"><span class="diff-name">Expert</span><span class="diff-stars" aria-hidden="true">★★★★</span></button>
+        <button class="diff-tab" data-diff="evil"   role="tab"><span class="diff-name">Evil</span><span class="diff-stars" aria-hidden="true">★★★★★</span></button>
+      </div>
+      <button id="btnNew" class="btn btn-primary">New game</button>
+    </div>
+
+    <section class="game-panel" aria-label="Sudoku game">
+
+      <div class="game-info">
+        <span class="pill" id="diffLabel">Easy</span>
+        <span class="mistakes" id="mistakes">Mistakes: 0/3</span>
+        <span class="timer-wrap">
+          <span class="timer" id="timer">00:00</span>
+          <button id="btnPause" class="icon-btn small" aria-label="Pause game">
+            <svg id="iconPause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            </svg>
+            <svg id="iconPlay" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </button>
+        </span>
+      </div>
+
+      <div class="board-wrap" id="boardWrap">
+        <div class="board" id="board" role="grid" aria-label="Sudoku board"></div>
+        <div class="board-overlay" id="boardOverlay" hidden>
+          <div class="pause-card">
+            <svg viewBox="0 0 24 24" width="42" height="42" fill="currentColor" aria-hidden="true">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            </svg>
+            <p>Game paused</p>
+            <button id="btnResume" class="btn btn-primary">Resume</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button id="btnUndo" class="tool" aria-label="Undo">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/>
+          </svg>
+          <span class="tool-label">Undo</span>
+        </button>
+        <button id="btnErase" class="tool" aria-label="Erase">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <path d="M22 3H7c-.69 0-1.23.35-1.59.88L0 12l5.41 8.11c.36.53.9.89 1.59.89h15c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-3 12.59L17.59 17 14 13.41 10.41 17 9 15.59 12.59 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.41 12 19 15.59z"/>
+          </svg>
+          <span class="tool-label">Erase</span>
+        </button>
+        <button id="btnNotes" class="tool" aria-label="Toggle notes mode">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34a.9959.9959 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+          </svg>
+          <span class="tool-label">Notes</span>
+          <span class="badge" id="notesBadge">OFF</span>
+        </button>
+        <button id="btnHint" class="tool" aria-label="Hint">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/>
+          </svg>
+          <span class="tool-label">Hint</span>
+        </button>
+      </div>
+
+      <div class="numpad" id="numpad"></div>
+
+      <p class="hint-line">Tip: use your keyboard — arrows to move, <b>1–9</b> to fill, <b>N</b> notes, <b>Ctrl+Z</b> undo.</p>
+
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <canvas id="confetti"></canvas>
+
+  <script src="sudoku.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
